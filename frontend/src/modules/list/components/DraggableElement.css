@@ -1,0 +1,250 @@
+.draggable-element {
+  position: absolute;
+  pointer-events: auto; /* Re-enable pointer events since parent layer is click-through */
+  border: 1px dashed rgba(32, 178, 170, 0.4); /* Verde Jade */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  transition: box-shadow 0.15s ease;
+}
+
+.draggable-element:hover {
+  border-color: var(--accent-light);
+  box-shadow: 0 4px 16px var(--accent-glow);
+}
+
+.draggable-element.selected {
+  border: 2px solid var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow), 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+  z-index: 99;
+}
+
+.draggable-element.dragging {
+  cursor: grabbing !important;
+  opacity: 0.8;
+  border-style: solid;
+}
+
+/* Resize handle */
+.resize-handle {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  cursor: se-resize;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  transition: transform 0.1s ease;
+}
+
+.resize-handle:hover {
+  transform: scale(1.3);
+  background-color: var(--accent-light);
+}
+
+/* Field element specifics */
+.field-element {
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.field-input {
+  border: none !important;
+  background: transparent !important;
+  width: 100%;
+  height: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: inherit;
+  font-weight: 500;
+  outline: none !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  resize: none;
+  line-height: 1.15;
+}
+
+
+.field-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 11px;
+}
+
+/* Overlay elements specifics */
+.overlay-element {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1px 4px;
+  border-radius: 2px;
+  pointer-events: none;
+  letter-spacing: 0.5px;
+}
+
+/* Floating element toolbar styles */
+.element-toolbar {
+  position: absolute;
+  top: -46px;
+  left: 0;
+  height: 38px;
+  background: rgba(15, 17, 26, 0.85) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(98, 185, 137, 0.2);
+  z-index: 150;
+  pointer-events: auto;
+  user-select: none;
+  min-width: max-content;
+}
+
+.element-toolbar.below {
+  top: auto;
+  bottom: -46px;
+}
+
+.element-toolbar .drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  cursor: grab;
+  transition: all 0.15s ease;
+}
+
+.element-toolbar .drag-handle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.element-toolbar .drag-handle:active {
+  cursor: grabbing;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 2px;
+}
+
+.toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 11px;
+  transition: all 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.toolbar-btn.active {
+  background: var(--accent-glow);
+  color: var(--accent-light);
+  border: 1px solid rgba(32, 178, 170, 0.3);
+}
+
+.toolbar-btn.delete:hover {
+  background: var(--danger-glow);
+  color: var(--danger);
+}
+
+.toolbar-val {
+  font-size: 11px;
+  font-weight: 600;
+  min-width: 16px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.toolbar-color-picker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.toolbar-color-picker:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.toolbar-color-picker input[type="color"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.toolbar-color-picker .color-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bg-toggle-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.preset-colors-row {
+  display: flex;
+  gap: 4px;
+}
+
+.preset-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.preset-color-dot:hover {
+  transform: scale(1.2);
+}
+

@@ -1,0 +1,148 @@
+/* Import Google Fonts directly just in case */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root {
+  /* Colors - Energreen Theme (Dark Mode UI) */
+  --bg-app: #121620; /* Deep Charcoal-Blue using AZUL OSCURO base */
+  --bg-panel: #1b2234; /* Rich Slate Panel using AZUL OSCURO base */
+  --bg-surface: #252e46; /* Lighter Accent Panel */
+  --bg-input: #121620; /* Input Background */
+  
+  --border-dim: rgba(234, 234, 234, 0.08); /* Light PLOMO CLARO transparency */
+  --border-med: #374560; /* AZUL OSCURO as key borders */
+  --border-focus: #20B2AA; /* VERDE HADE for focus */
+  
+  --accent: #62B989; /* VERDE */
+  --accent-light: #20B2AA; /* VERDE HADE */
+  --accent-dark: #374560; /* AZUL OSCURO */
+  --accent-glow: rgba(98, 185, 137, 0.25);
+  --accent-gradient: linear-gradient(135deg, #62B989 0%, #20B2AA 100%);
+  
+  --text-primary: #FFFFFF; /* BLANCO for clean crisp text */
+  --text-secondary: #EAEAEA; /* PLOMO CLARO for secondary text & labels */
+  --text-muted: #717070; /* PLOMO OSCURO for muted / description text */
+  --text-disabled: rgba(234, 234, 234, 0.35);
+  
+  --success: #62B989; /* VERDE */
+  --success-glow: rgba(98, 185, 137, 0.2);
+  --danger: #ff5f76;
+  --danger-glow: rgba(255, 95, 118, 0.2);
+  --warning: #f59e0b;
+  
+  /* Layout Dimensions */
+  --sidebar-w: 280px;
+  --toolbar-h: 64px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  
+  /* Fonts */
+  --font-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-med);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Global Button & Input Resets */
+button {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+}
+
+input, textarea, select {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-dim);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--accent-light);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Base utility classes for overlays and glassmorphism */
+.glass {
+  background: rgba(15, 17, 26, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 20px var(--accent-glow);
+  border-color: var(--accent-light);
+}

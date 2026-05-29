@@ -1,0 +1,137 @@
+.editor-canvas {
+  flex: 1;
+  background-color: var(--bg-app);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  /* Grid pattern background for premium desktop workspace feel */
+  background-image: 
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 40px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pdf-page-wrapper {
+  position: relative;
+  overflow: visible;
+  user-select: none;
+  background: #fff;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0,0,0,0.2);
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+
+/* React-PDF text layer adjustments */
+.react-pdf__Page__textLayer {
+  opacity: 0.15 !important; /* blend text layer into page */
+}
+
+/* react-pdf page layer resets to prevent offsets */
+.react-pdf__Page {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+.react-pdf__Page__canvas {
+  margin: 0 !important;
+  display: block !important;
+}
+
+/* Capa de Elementos Superpuestos */
+.elements-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none; /* Let clicks pass through to page container */
+  overflow: visible;
+}
+
+/* Loading & Error States */
+.document-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 595px; /* standard A4 width placeholder */
+  height: 842px; /* standard A4 height placeholder */
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dim);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  gap: 16px;
+}
+
+.document-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 595px;
+  height: 400px;
+  background: var(--bg-panel);
+  border: 1px solid var(--danger);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.15);
+}
+
+.document-error h3 {
+  color: var(--danger);
+  margin-bottom: 8px;
+}
+
+.document-error p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  max-width: 320px;
+}
+
+/* Footer Instructions Hint */
+.canvas-footer-hint {
+  height: 40px;
+  background-color: var(--bg-panel);
+  border-top: 1px solid var(--border-dim);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  gap: 6px;
+}
+
+.canvas-footer-hint kbd {
+  background: var(--border-med);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}

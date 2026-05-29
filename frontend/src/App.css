@@ -1,0 +1,48 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-app);
+  overflow: hidden;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: calc(100vh - var(--toolbar-h));
+  position: relative;
+  overflow: hidden;
+}
+
+/* Base side panels design */
+aside {
+  width: var(--sidebar-w);
+  height: 100%;
+  background-color: var(--bg-panel);
+  border-color: var(--border-dim);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Animations and responsive transitions */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-w: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Dynamic stack on small screens or show warnings */
+  .app-body {
+    flex-direction: column;
+  }
+  aside {
+    width: 100%;
+    height: 200px;
+  }
+}
